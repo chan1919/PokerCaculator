@@ -64,22 +64,22 @@
             class="mr-4 button-base button-blue"
             @click="invertRange"
           >
-            Invert
+            反转
           </button>
 
           <button class="button-base button-blue" @click="clearRange">
-            Clear
+            清空
           </button>
         </div>
 
         <div v-if="rangeTextError" class="mt-1 text-red-500">
-          Error: {{ rangeTextError }}
+          错误: {{ rangeTextError }}
         </div>
       </div>
 
       <div class="flex mt-3.5 items-center">
         <div>
-          Weight:
+          权重:
           <input
             v-model="weight"
             type="range"
@@ -105,7 +105,7 @@
         </div>
 
         <span class="inline-block ml-auto">
-          {{ numCombos.toFixed(1) }} combos ({{
+          {{ numCombos.toFixed(1) }} 种组合 ({{
             ((numCombos * 100) / ((52 * 51) / 2)).toFixed(1)
           }}%)
         </span>
@@ -124,10 +124,10 @@
 
       <div v-if="player >= 2" class="flex mt-12 justify-center gap-4">
         <button class="button-base button-blue !px-5" @click="emit('save')">
-          Save Edit
+          保存编辑
         </button>
         <button class="button-base button-red !px-5" @click="emit('cancel')">
-          Cancel Edit
+          取消编辑
         </button>
       </div>
     </div>
@@ -201,8 +201,8 @@ const onRangeTextChange = async () => {
 
   for (const range of ranges) {
     if (!rangeRegex.test(range)) {
-      rangeTextError.value = `Failed to parse range: ${
-        range || "(empty string)"
+      rangeTextError.value = `无法解析范围: ${
+        range || "(空字符串)"
       }`;
       return;
     }

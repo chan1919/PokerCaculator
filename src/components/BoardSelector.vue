@@ -18,9 +18,9 @@
       @focus="($event.target as HTMLInputElement).select()"
       @change="onBoardTextChange"
     />
-    <button class="button-base button-blue" @click="clearBoard">Clear</button>
+    <button class="button-base button-blue" @click="clearBoard">清空</button>
     <button class="button-base button-blue" @click="generateRandomBoard">
-      Random Flop
+      随机翻牌
     </button>
   </div>
 
@@ -32,8 +32,8 @@
     "
     class="mt-5 text-orange-500 font-semibold"
   >
-    <span class="underline">Warning:</span>
-    The edited tree assumes a {{ config.expectedBoardLength }}-card board.
+    <span class="underline">警告:</span>
+    编辑的决策树假定牌面为 {{ config.expectedBoardLength }} 张牌。
   </div>
 </template>
 

@@ -7,7 +7,7 @@
   >
     <!-- No saved items -->
     <div v-if="data.length === 0" class="item-toplevel">
-      <span class="inline-block px-1">(No saved {{ storeName }})</span>
+      <span class="inline-block px-1">(无保存的 {{ storeName === 'ranges' ? '范围' : '配置' }})</span>
     </div>
 
     <!-- Depth 0 -->
@@ -199,7 +199,7 @@
                     >
                       <!-- Empty group -->
                       <div v-if="item2.items.length === 0" class="item-inside">
-                        <span class="inline-block px-1">(Empty group)</span>
+          <span class="inline-block px-1">(空分组)</span>
                       </div>
 
                       <!-- Depth 3 -->
@@ -373,7 +373,7 @@
   </div>
 
   <div v-if="errorOccured" class="mt-3 text-red-500 font-semibold">
-    Something went wrong. Please relaunch the app.
+    出现错误，请重新启动应用程序。
   </div>
 
   <div class="flex flex-col mt-4 gap-3">
@@ -383,7 +383,7 @@
         :disabled="selectedItem?.item?.isGroup ?? true"
         @click="loadItem()"
       >
-        Load
+        加载
       </button>
 
       <button
@@ -391,7 +391,7 @@
         :disabled="errorOccured || !allowSave || isEditing"
         @click="addOrOverwriteItem()"
       >
-        {{ selectedItem?.item?.isGroup === false ? "Overwrite" : "Save" }}
+        {{ selectedItem?.item?.isGroup === false ? "覆盖" : "保存" }}
       </button>
 
       <button
@@ -399,7 +399,7 @@
         :disabled="errorOccured || selectedValue === false"
         @click="renameItem()"
       >
-        Rename
+        重命名
       </button>
     </div>
 
@@ -415,7 +415,7 @@
         "
         @click="addGroup()"
       >
-        Add Group
+        添加分组
       </button>
 
       <button
@@ -423,7 +423,7 @@
         :disabled="errorOccured || selectedValue === false"
         @click="deleteItem(true)"
       >
-        Delete
+        删除
       </button>
 
       <button
@@ -432,7 +432,7 @@
         :disabled="errorOccured || isEditing"
         @click="importJson"
       >
-        Import JSON
+        导入 JSON
       </button>
 
       <button
@@ -441,7 +441,7 @@
         :disabled="errorOccured || isEditing"
         @click="exportJson"
       >
-        Export JSON
+        导出 JSON
       </button>
     </div>
   </div>
@@ -451,7 +451,7 @@
     class="flex flex-col mt-4 px-2 py-1 text-red-500 bg-red-50 border-2 border-red-600 rounded-md font-semibold"
   >
     <div class="flex">
-      Error: Import failed.
+      错误: 导入失败。
       <button
         class="w-6 h-6 ml-auto text-gray-700 opacity-70 hover:opacity-100"
         @click="importError = ''"
@@ -899,8 +899,8 @@ const renameItem = async () => {
     .map((item) => item.path[item.path.length - 1])
     .filter((name) => name !== editingName.value);
   const defaultName = item.isGroup
-    ? "New group"
-    : `New ${props.storeName.slice(0, -1)}`; // remove "s" hack
+    ? "新分组"
+    : `新${props.storeName === 'ranges' ? '范围' : '配置'}`; // remove "s" hack
   if (editingName.value === "") {
     let i = 2;
     let newName = defaultName;
@@ -1243,23 +1243,23 @@ const importJson = async () => {
   }
 
   if (obj.version !== 2) {
-    importError.value = "Version mismatch";
+    importError.value = "版本不匹配";
     return;
   }
 
   if (obj.name !== props.storeName) {
-    importError.value = "Data type mismatch";
+    importError.value = "数据类型不匹配";
     return;
   }
 
   if (!checkJson(obj.data)) {
-    importError.value = "Invalid data";
+    importError.value = "无效的数据";
     return;
   }
 
   const itemsToAdd = await getItemsToAdd(obj.data);
   if (typeof itemsToAdd === "string") {
-    importError.value = `Cannot create group "${itemsToAdd}" because the item already exists`;
+    importError.value = `无法创建分组 "${itemsToAdd}"，因为该项目已存在`;
     return;
   }
 

@@ -85,13 +85,13 @@ export const useStore = defineStore("app", {
     navView: "solver" as NavView,
     sideView: "oop-range" as SideView,
     headers: {
-      about: ["About"],
-      "oop-range": ["OOP Range"],
-      "ip-range": ["IP Range"],
-      board: ["Board"],
-      "tree-config": ["Tree Configuration"],
-      bunching: ["Bunching Effect"],
-      "run-solver": ["Run Solver"],
+      about: ["关于"],
+      "oop-range": ["OOP 范围"],
+      "ip-range": ["IP 范围"],
+      board: ["牌面"],
+      "tree-config": ["决策树配置"],
+      bunching: ["聚集效应"],
+      "run-solver": ["运行求解器"],
     },
     ranges: Array.from({ length: 6 }, () =>
       Array.from({ length: 13 * 13 }, () => 0)

@@ -5,7 +5,7 @@
         <div class="flex my-1 gap-8">
           <div>
             <div class="my-1">
-              <span class="inline-block w-[7.5rem]">Starting pot:</span>
+              <span class="inline-block w-[7.5rem]">起始底池:</span>
               <input
                 v-model="config.startingPot"
                 type="number"
@@ -24,7 +24,7 @@
             </div>
 
             <div class="my-1">
-              <span class="inline-block w-[7.5rem]">Effective stack:</span>
+              <span class="inline-block w-[7.5rem]">有效筹码:</span>
               <input
                 v-model="config.effectiveStack"
                 type="number"
@@ -45,7 +45,7 @@
 
           <div>
             <div class="my-1">
-              <span class="inline-block w-20">Rake:</span>
+              <span class="inline-block w-20">抽水:</span>
               <input
                 v-model="config.rakePercent"
                 type="number"
@@ -64,7 +64,7 @@
             </div>
 
             <div class="my-1">
-              <span class="inline-block w-20">Rake cap:</span>
+              <span class="inline-block w-20">抽水上限:</span>
               <input
                 v-model="config.rakeCap"
                 type="number"
@@ -83,7 +83,7 @@
 
           <div class="ml-auto p-1">
             <button class="button-base button-blue" @click="clearConfig">
-              Clear
+              清空
             </button>
           </div>
         </div>
@@ -102,7 +102,7 @@
 
         <div class="mt-6">
           <div class="flex">
-            <span class="font-semibold">OOP bet sizes</span>
+            <span class="font-semibold">OOP 下注尺度</span>
             <label class="inline-block ml-6">
               <input
                 v-model="config.donkOption"
@@ -111,7 +111,7 @@
                 :disabled="hasEdit"
               />
               <span class="cursor-pointer peer-disabled:cursor-not-allowed">
-                Use different sizes for donk bets
+                使用不同的反主动下注尺度
               </span>
             </label>
             <div class="flex flex-grow justify-center">
@@ -125,13 +125,12 @@
               >
                 <QuestionMarkCircleIcon class="inline w-5 h-5" />
                 <div class="inline-block ml-0.5 text-sm underline">
-                  How to input
+                  如何输入
                 </div>
                 <template #content>
                   <div class="px-1 py-0.5 text-justify">
-                    Multiple bet sizes can be input, separated by commas or
-                    spaces, in any of the following sizes. If left blank, no bet
-                    or raise will be made.
+                    可以输入多个下注尺度，用逗号或空格分隔。
+                    支持以下格式。如果留空，则不会进行下注或加注。
                     <ul class="pl-6 list-disc">
                       <li class="mt-1">
                         A number representing a percentage of the pot (e.g.,
@@ -230,7 +229,7 @@
                 %
               </div>
               <div class="my-1">
-                <span class="inline-block w-14">Raise:</span>
+                <span class="inline-block w-14">加注:</span>
                 <input
                   v-model="config.oopTurnRaise"
                   type="text"
@@ -285,7 +284,7 @@
                 %
               </div>
               <div class="my-1">
-                <span class="inline-block w-14">Raise:</span>
+                <span class="inline-block w-14">加注:</span>
                 <input
                   v-model="config.oopRiverRaise"
                   type="text"
@@ -324,7 +323,7 @@
 
         <div>
           <div class="flex">
-            <div class="mt-6 font-semibold">IP bet sizes</div>
+            <div class="mt-6 font-semibold">IP 下注尺度</div>
             <div class="flex flex-grow items-center justify-center gap-6">
               <button
                 class="mt-3 button-base button-blue button-arrow"
@@ -479,7 +478,7 @@
           <div>
             <div class="my-1">
               <div class="inline-block w-48">
-                Add all-in threshold:
+                添加全押阈值:
                 <Tippy
                   class="inline-block cursor-help"
                   max-width="420px"
@@ -513,7 +512,7 @@
 
             <div class="my-1">
               <div class="inline-block w-48">
-                Force all-in threshold:
+                强制全押阈值:
                 <Tippy
                   class="inline-block cursor-help"
                   max-width="500px"
@@ -564,7 +563,7 @@
 
             <div class="my-1">
               <div class="inline-block w-48">
-                Merging threshold:
+                合并阈值:
                 <Tippy
                   class="inline-block cursor-help"
                   max-width="500px"
@@ -618,7 +617,7 @@
                 :disabled="!isInputValid"
                 @click="startEdit"
               >
-                Preview & Edit Tree
+                预览和编辑决策树
               </button>
 
               <button
@@ -626,7 +625,7 @@
                 class="button-base button-red"
                 @click="clearEdit"
               >
-                Clear Edit & Unlock
+                清除编辑并解锁
               </button>
             </div>
           </div>
@@ -675,10 +674,10 @@
       v-if="addedLinesArray.length > 0 || removedLinesArray.length > 0"
       class="mt-5"
     >
-      <div v-if="addedLinesArray.length > 0" class="flex">
-        <div class="font-semibold underline w-[7.75rem]">
-          Added line{{ addedLinesArray.length > 1 ? "s" : "" }}:
-        </div>
+        <div v-if="addedLinesArray.length > 0" class="flex">
+          <div class="font-semibold underline w-[7.75rem]">
+            添加的行动线{{ addedLinesArray.length > 1 ? "" : "" }}:
+          </div>
         <div class="flex flex-col">
           <div v-for="addedLine in addedLinesArray" :key="addedLine">
             {{ addedLine }}
@@ -686,10 +685,10 @@
         </div>
       </div>
 
-      <div v-if="removedLinesArray.length > 0" class="flex mt-2">
-        <div class="font-semibold underline w-[7.75rem]">
-          Removed line{{ removedLinesArray.length > 1 ? "s" : "" }}:
-        </div>
+        <div v-if="removedLinesArray.length > 0" class="flex mt-2">
+          <div class="font-semibold underline w-[7.75rem]">
+            移除的行动线{{ removedLinesArray.length > 1 ? "" : "" }}:
+          </div>
         <div class="flex flex-col">
           <div v-for="removedLine in removedLinesArray" :key="removedLine">
             {{ removedLine }}
@@ -705,7 +704,7 @@
         "
         class="flex mt-2 font-semibold text-orange-500"
       >
-        <div class="underline">Warning:</div>
+        <div class="underline">警告:</div>
         <div class="ml-2">
           The edited tree assumes a {{ config.expectedBoardLength }}-card board,
           but the current board consists of {{ config.board.length }} cards.
@@ -719,25 +718,25 @@
       v-if="errorLines.length > 0"
       class="flex mt-2 font-semibold text-red-500"
     >
-      <div class="underline">Error:</div>
-      <div class="ml-2">
-        <div v-for="error in errorLines" :key="error">
-          {{ error }}
+        <div class="underline">错误:</div>
+        <div class="ml-2">
+          <div v-for="error in errorLines" :key="error">
+            {{ error }}
+          </div>
         </div>
       </div>
     </div>
-  </div>
 
-  <div v-else>
-    <Suspense>
-      <template #default>
-        <TreeEditor @save="saveEdit" @cancel="cancelEdit" />
-      </template>
-      <template #fallback>
-        <div>Loading...</div>
-      </template>
-    </Suspense>
-  </div>
+    <div v-else>
+      <Suspense>
+        <template #default>
+          <TreeEditor @save="saveEdit" @cancel="cancelEdit" />
+        </template>
+        <template #fallback>
+          <div>加载中...</div>
+        </template>
+      </Suspense>
+    </div>
 </template>
 
 <script setup lang="ts">
@@ -808,34 +807,34 @@ const removedLinesArray = computed(() =>
 const errorBasics = computed(() => {
   const errors: string[] = [];
   if (config.startingPot <= 0) {
-    errors.push("Starting pot must be positive");
+    errors.push("起始底池必须为正数");
   }
   if (config.startingPot > MAX_AMOUNT) {
-    errors.push(`Starting pot must not exceed ${MAX_AMOUNT}`);
+    errors.push(`起始底池不能超过 ${MAX_AMOUNT}`);
   }
   if (config.startingPot % 1 !== 0) {
-    errors.push("Starting pot must be an integer");
+    errors.push("起始底池必须为整数");
   }
   if (config.effectiveStack <= 0) {
-    errors.push("Effective stack must be positive");
+    errors.push("有效筹码必须为正数");
   }
   if (config.effectiveStack > MAX_AMOUNT) {
-    errors.push(`Effective stack must not exceed ${MAX_AMOUNT}`);
+    errors.push(`有效筹码不能超过 ${MAX_AMOUNT}`);
   }
   if (config.effectiveStack % 1 !== 0) {
-    errors.push("Effective stack must be an integer");
+    errors.push("有效筹码必须为整数");
   }
   if (config.rakePercent < 0) {
-    errors.push("Rake must be non-negative");
+    errors.push("抽水不能为负数");
   }
   if (config.rakePercent > 100) {
-    errors.push("Rake must not exceed 100%");
+    errors.push("抽水不能超过 100%");
   }
   if (config.rakeCap < 0) {
-    errors.push("Rake cap must be non-negative");
+    errors.push("抽水上限不能为负数");
   }
   if (config.rakeCap > 3 * MAX_AMOUNT) {
-    errors.push(`Rake cap must not exceed ${3 * MAX_AMOUNT}`);
+    errors.push(`抽水上限不能超过 ${3 * MAX_AMOUNT}`);
   }
   return errors;
 });
@@ -843,14 +842,14 @@ const errorBasics = computed(() => {
 const errorOop = computed(() => {
   const errors: string[] = [];
   const betConfig = [
-    { name: "OOP flop bet", res: config.oopFlopBetSanitized },
-    { name: "OOP flop raise", res: config.oopFlopRaiseSanitized },
-    { name: "OOP turn bet", res: config.oopTurnBetSanitized },
-    { name: "OOP turn raise", res: config.oopTurnRaiseSanitized },
-    { name: "OOP turn donk", res: config.oopTurnDonkSanitized, isDonk: true },
-    { name: "OOP river bet", res: config.oopRiverBetSanitized },
-    { name: "OOP river raise", res: config.oopRiverRaiseSanitized },
-    { name: "OOP river donk", res: config.oopRiverDonkSanitized, isDonk: true },
+    { name: "OOP 翻牌下注", res: config.oopFlopBetSanitized },
+    { name: "OOP 翻牌加注", res: config.oopFlopRaiseSanitized },
+    { name: "OOP 转牌下注", res: config.oopTurnBetSanitized },
+    { name: "OOP 转牌加注", res: config.oopTurnRaiseSanitized },
+    { name: "OOP 转牌反主动", res: config.oopTurnDonkSanitized, isDonk: true },
+    { name: "OOP 河牌下注", res: config.oopRiverBetSanitized },
+    { name: "OOP 河牌加注", res: config.oopRiverRaiseSanitized },
+    { name: "OOP 河牌反主动", res: config.oopRiverDonkSanitized, isDonk: true },
   ];
   for (const { name, res, isDonk } of betConfig) {
     if (!res.valid && (!isDonk || config.donkOption)) {
@@ -863,12 +862,12 @@ const errorOop = computed(() => {
 const errorIp = computed(() => {
   const errors: string[] = [];
   const betConfig = [
-    { name: "IP flop bet", res: config.ipFlopBetSanitized },
-    { name: "IP flop raise", res: config.ipFlopRaiseSanitized },
-    { name: "IP turn bet", res: config.ipTurnBetSanitized },
-    { name: "IP turn raise", res: config.ipTurnRaiseSanitized },
-    { name: "IP river bet", res: config.ipRiverBetSanitized },
-    { name: "IP river raise", res: config.ipRiverRaiseSanitized },
+    { name: "IP 翻牌下注", res: config.ipFlopBetSanitized },
+    { name: "IP 翻牌加注", res: config.ipFlopRaiseSanitized },
+    { name: "IP 转牌下注", res: config.ipTurnBetSanitized },
+    { name: "IP 转牌加注", res: config.ipTurnRaiseSanitized },
+    { name: "IP 河牌下注", res: config.ipRiverBetSanitized },
+    { name: "IP 河牌加注", res: config.ipRiverRaiseSanitized },
   ];
   for (const { name, res } of betConfig) {
     if (!res.valid) {
@@ -881,13 +880,13 @@ const errorIp = computed(() => {
 const errorMisc = computed(() => {
   const errors: string[] = [];
   if (config.addAllInThreshold < 0) {
-    errors.push("Add all-in threshold must be non-negative");
+    errors.push("添加全押阈值不能为负数");
   }
   if (config.forceAllInThreshold < 0) {
-    errors.push("Force all-in threshold must be non-negative");
+    errors.push("强制全押阈值不能为负数");
   }
   if (config.mergingThreshold < 0) {
-    errors.push("Merging threshold must be non-negative");
+    errors.push("合并阈值不能为负数");
   }
   return errors;
 });
@@ -896,7 +895,7 @@ const warningMisc = computed(() => {
   const warnings: string[] = [];
   if (config.forceAllInThreshold > 30) {
     warnings.push(
-      "Force all-in threshold higher than 30% is not recommended.\nPlease see help to confirm the meaning."
+      "不建议将强制全押阈值设置为高于 30%。\n请查看帮助以确认其含义。"
     );
   }
   return warnings;
@@ -910,7 +909,7 @@ const errorLines = computed(() => {
     removedLinesArray.value.includes(ROOT_LINE_STRING) ||
     removedLinesArray.value.includes(INVALID_LINE_STRING)
   ) {
-    errors.push("Invalid line found (loaded broken configurations?)");
+    errors.push("发现无效的行动线（加载了损坏的配置？）");
   }
   if (
     ![0, 3, 4, 5].includes(config.expectedBoardLength) ||
@@ -921,7 +920,7 @@ const errorLines = computed(() => {
       addedLinesArray.value.length === 0 &&
       removedLinesArray.value.length === 0)
   ) {
-    errors.push("Invalid configurations (loaded broken configurations?)");
+    errors.push("配置无效（加载了损坏的配置？）");
   }
   return errors;
 });

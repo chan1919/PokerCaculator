@@ -6,9 +6,8 @@
       >
         <InformationCircleIcon class="inline w-5 h-5 mt-[0.1875rem] mr-1.5" />
         <div>
-          Enabling the bunching effect will significantly slow down the
-          solver.<br />
-          If you are not sure, we recommend leaving it disabled.
+          启用聚集效应会显著降低求解器速度。<br />
+          如果不确定，建议保持禁用状态。
         </div>
       </div>
     </div>
@@ -20,7 +19,7 @@
           v-model="store.isBunchingEnabled"
           class="mr-1 align-middle rounded"
         />
-        Enable bunching effect
+        启用聚集效应
       </label>
 
       <div class="flex">
@@ -34,27 +33,21 @@
         >
           <QuestionMarkCircleIcon class="inline w-5 h-5" />
           <div class="inline-block ml-0.5 text-sm underline">
-            What is the bunching effect?
+            什么是聚集效应？
           </div>
           <template #content>
             <div class="px-1 py-0.5 text-justify">
               <div>
-                The bunching effect refers to the card removal effect caused by
-                the ranges of folded players. Since most players fold with a
-                weak hand, the remaining players will have a higher chance of
-                holding a strong hand.
+                聚集效应指的是由弃牌玩家范围引起的牌张移除效应。
+                由于大多数玩家会用弱牌弃牌，剩余玩家持有强牌的概率会更高。
               </div>
               <div class="mt-3">
-                This option supports up to 4 folded players (6-max game). By
-                entering the ranges of the folded players and performing a
-                precomputation, the solver can account for the bunching effect.
+                此选项最多支持4个弃牌玩家（6人桌游戏）。通过输入弃牌玩家的范围并进行预计算，
+                求解器可以考虑聚集效应。
               </div>
               <div class="mt-3">
-                The simulation is exact and precise. This means that the solver
-                does not make any abstractions or approximations. However,
-                please note that enabling the bunching effect will significantly
-                slow down the solver due to the heavy additional computation
-                required.
+                模拟是精确且精准的。这意味着求解器不会进行任何抽象或近似。
+                但请注意，由于需要大量额外计算，启用聚集效应会显著降低求解器速度。
               </div>
             </div>
           </template>
@@ -65,7 +58,7 @@
     <div v-if="store.isBunchingEnabled" class="mt-6">
       <div class="flex gap-8">
         <div v-for="i in 4" :key="i">
-          <div class="text-[1.0625rem]">Fold Range {{ i }}</div>
+          <div class="text-[1.0625rem]">弃牌范围 {{ i }}</div>
           <RangeMiniViewer
             class="w-44 h-44 mt-2 cursor-pointer"
             :player="i + 1"
@@ -82,7 +75,7 @@
             @change="onRangeTextChange(i - 1)"
           />
           <div class="mt-2 text-center">
-            {{ numCombos[i - 1].toFixed(1) }} combos ({{
+            {{ numCombos[i - 1].toFixed(1) }} 种组合 ({{
               numCombos[i - 1] >= 0.9995 * ((52 * 51) / 2)
                 ? "100"
                 : ((numCombos[i - 1] * 100) / ((52 * 51) / 2)).toFixed(1)
@@ -90,10 +83,10 @@
           </div>
           <div class="flex mt-3 w-full justify-center gap-3">
             <button class="button-base button-blue" @click="invertRange(i - 1)">
-              Invert
+              反转
             </button>
             <button class="button-base button-blue" @click="clearRange(i - 1)">
-              Clear
+              清空
             </button>
           </div>
         </div>
@@ -112,14 +105,14 @@
           "
           @click="runPrecomputation"
         >
-          Run Precomputation
+          运行预计算
         </button>
         <button
           class="button-base button-red"
           :disabled="!hasBunchingRun"
           @click="clearPrecomputation"
         >
-          Clear
+          清空
         </button>
         <button
           v-if="!isBunchingPaused"
@@ -127,7 +120,7 @@
           :disabled="!store.isBunchingRunning"
           @click="() => (pauseFlag = true)"
         >
-          Pause
+          暂停
         </button>
         <button
           v-else
@@ -140,11 +133,11 @@
           "
           @click="resumePrecomputation"
         >
-          Resume
+          继续
         </button>
 
         <span class="pl-3">
-          Number of threads:
+          线程数:
           <input
             v-model="numThreads"
             type="number"
@@ -159,7 +152,7 @@
           />
         </span>
         <span class="pl-3">
-          RAM usage:
+          内存使用:
           {{
             ["-", "60MB", "60MB", "190MB", "3.5GB"][
               numCombos.filter((x) => x > 0).length
@@ -170,7 +163,7 @@
 
       <div class="mt-3">
         <span class="flex items-center">
-          Status:
+          状态:
           <span
             v-if="store.isBunchingRunning"
             class="spinner inline-block ml-2 mr-2.5"
@@ -224,7 +217,7 @@ const isRangeTextError = ref([false, false, false, false]);
 const numCombos = ref([0, 0, 0, 0]);
 const rangeTextCopy = ref("");
 
-const statusText = ref("No bunching data");
+const statusText = ref("无聚集数据");
 const flopCopy = ref<number[]>([]);
 const hasBunchingRun = ref(false);
 const isBunchingPaused = ref(false);
@@ -249,7 +242,7 @@ const onUpdateLocal = async (player: number) => {
 
 const editRange = async (player: number) => {
   rangeTextCopy.value = await invokes.rangeToString(player + 2);
-  store.headers["bunching"].push(`Fold Range ${player + 1}`);
+  store.headers["bunching"].push(`弃牌范围 ${player + 1}`);
   editingPlayer.value = player;
 };
 
@@ -295,11 +288,11 @@ const runPrecomputation = async () => {
 
   const errorString = await invokes.bunchingInit(configStore.board);
   if (errorString) {
-    statusText.value = `Error: ${errorString}`;
+    statusText.value = `错误: ${errorString}`;
     return;
   }
 
-  statusText.value = "Phase 1/3 - Preparing...";
+  statusText.value = "阶段 1/3 - 准备中...";
   flopCopy.value = configStore.board.slice(0, 3);
   hasBunchingRun.value = true;
   elapsedTimeMs.value = 0;
@@ -328,7 +321,7 @@ const resumePrecomputation = async () => {
     if (terminateFlag.value) {
       await invokes.bunchingClear();
       store.bunchingFlop = [];
-      statusText.value = "No bunching data";
+    statusText.value = "无聚集数据";
       hasBunchingRun.value = false;
       break;
     }
@@ -342,17 +335,17 @@ const resumePrecomputation = async () => {
 
     if (phase === 3 && percent === 100) {
       store.bunchingFlop = flopCopy.value;
-      statusText.value = "Bunching data ready!";
+      statusText.value = "聚集数据准备就绪!"
       break;
     }
 
-    statusText.value = `Phase ${phase}/3 - ${percent}% completed...`;
+    statusText.value = `阶段 ${phase}/3 - ${percent}% 已完成...`;
   }
 
   elapsedTimeMs.value += performance.now() - startTime;
 
   if (!terminateFlag.value && !pauseFlag.value) {
-    statusText.value += ` (Time: ${(elapsedTimeMs.value / 1000).toFixed(2)}s)`;
+    statusText.value += ` (耗时: ${(elapsedTimeMs.value / 1000).toFixed(2)}秒)`;
   }
 
   store.isBunchingRunning = false;

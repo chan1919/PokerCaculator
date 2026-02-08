@@ -2,7 +2,7 @@
   <!-- Error -->
 
   <div v-if="isTreeError">
-    Error: Failed to build tree (loaded broken tree?)
+    错误: 构建决策树失败（加载了损坏的决策树？）
   </div>
 
   <!-- Navigation -->
@@ -38,8 +38,8 @@
           class="flex flex-col flex-grow px-3 items-center justify-evenly font-semibold"
         >
           <div class="group-hover:opacity-100 opacity-70">
-            <div>Pot {{ spot.pot }}</div>
-            <div>Stack {{ spot.stack }}</div>
+          <div>底池 {{ spot.pot }}</div>
+          <div>筹码 {{ spot.stack }}</div>
           </div>
         </div>
       </template>
@@ -88,7 +88,7 @@
               (spot.index === selectedSpotIndex ? '' : 'opacity-70')
             "
           >
-            (No actions)
+            (无行动)
           </div>
         </div>
       </template>
@@ -125,7 +125,7 @@
     class="flex mt-4 font-semibold text-red-500"
   >
     <div class="underline">
-      Invalid Terminal{{ invalidLinesArray.length > 1 ? "s" : "" }}:
+      无效终止节点{{ invalidLinesArray.length > 1 ? "" : "" }}:
     </div>
     <div class="ml-2">
       <div v-for="invalidLine in invalidLinesArray" :key="invalidLine">
@@ -153,7 +153,7 @@
       "
       @click="addBetAction"
     >
-      Add Bet Action
+      添加下注行动
     </button>
 
     <button
@@ -161,11 +161,11 @@
       :disabled="selectedSpotIndex === 1"
       @click="removeSelectedNode"
     >
-      Remove Selected Node
+      删除选中节点
     </button>
 
     <div class="pl-3">
-      Bet amount:
+      下注金额:
       <input
         v-model="betAmount"
         type="number"
@@ -197,11 +197,11 @@
       :disabled="isTreeError || invalidLinesArray.length > 0"
       @click="saveEdit"
     >
-      Save Edit
+      保存编辑
     </button>
 
     <button class="button-base button-red" @click="cancelEdit">
-      Cancel Edit
+      取消编辑
     </button>
   </div>
 
@@ -215,7 +215,7 @@
   >
     <div v-if="addedLinesArray.length > 0" class="flex">
       <div class="font-semibold underline w-[7.75rem]">
-        Added line{{ addedLinesArray.length > 1 ? "s" : "" }}:
+        添加的行动线{{ addedLinesArray.length > 1 ? "" : "" }}:
       </div>
       <div class="flex flex-col">
         <div
@@ -233,7 +233,7 @@
 
     <div v-if="removedLinesArray.length > 0" class="flex mt-2">
       <div class="font-semibold underline w-[7.75rem]">
-        Removed line{{ removedLinesArray.length > 1 ? "s" : "" }}:
+        移除的行动线{{ removedLinesArray.length > 1 ? "" : "" }}:
       </div>
       <div class="flex flex-col">
         <div

@@ -4,21 +4,21 @@
       :class="itemStyle('oop-range')"
       @click="store.sideView = 'oop-range'"
     >
-      OOP Range
+      OOP 范围
       <span class="flex my-2 justify-center">
         <RangeMiniViewer :player="0" />
       </span>
     </button>
 
     <button :class="itemStyle('ip-range')" @click="store.sideView = 'ip-range'">
-      IP Range
+      IP 范围
       <span class="flex my-2 justify-center">
         <RangeMiniViewer :player="1" />
       </span>
     </button>
 
     <button :class="itemStyle('board')" @click="store.sideView = 'board'">
-      Board
+      牌面
       <span class="flex mt-1 justify-center font-semibold">
         <span
           v-for="(item, i) in boardTexts"
@@ -36,22 +36,22 @@
       :class="itemStyle('tree-config')"
       @click="store.sideView = 'tree-config'"
     >
-      Tree Configuration
+      决策树配置
     </button>
 
     <button :class="itemStyle('bunching')" @click="store.sideView = 'bunching'">
-      Bunching Effect
+      聚集效应
     </button>
 
     <button
       :class="itemStyle('run-solver')"
       @click="store.sideView = 'run-solver'"
     >
-      Run Solver
+      运行求解器
     </button>
 
     <button :class="itemStyle('about')" @click="store.sideView = 'about'">
-      About
+      关于
     </button>
   </aside>
 </template>

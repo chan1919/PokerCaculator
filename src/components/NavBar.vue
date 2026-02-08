@@ -5,7 +5,7 @@
     <div class="flex relative w-full">
       <div class="flex items-center z-10">
         <div class="px-4">
-          <span class="text-lg font-semibold">Desktop Postflop</span>
+          <span class="text-lg font-semibold">桌面翻后求解器</span>
           <span class="pl-2 font-semibold text-gray-400">v0.2.7</span>
         </div>
       </div>
@@ -20,7 +20,7 @@
             src="../assets/GitHub-Mark-Light-32px.png"
             class="inline-block w-5 h-5 mr-2.5"
           />
-          GitHub
+          开源代码
         </a>
       </div>
 
@@ -36,7 +36,7 @@
           @click="store.navView = 'solver'"
         >
           <ComputerDesktopIcon class="w-6 h-6" />
-          <span class="pl-3">Solver</span>
+          <span class="pl-3">求解器</span>
         </button>
         <button
           :class="
@@ -47,7 +47,7 @@
           @click="store.navView = 'results'"
         >
           <ChartBarIcon class="w-6 h-6" />
-          <span class="pl-3">Results</span>
+          <span class="pl-3">结果</span>
         </button>
       </div>
     </div>

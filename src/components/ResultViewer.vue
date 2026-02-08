@@ -9,14 +9,14 @@
     ></span>
     {{
       !store.hasSolverRun
-        ? "Solver has not run."
+        ? "求解器尚未运行。"
         : store.isSolverRunning
-        ? "Solver running..."
+        ? "求解器运行中..."
         : store.isFinalizing
-        ? "Finalizing..."
+        ? "正在完成..."
         : store.isSolverError
-        ? "Solver error."
-        : "Solver paused."
+        ? "求解器错误。"
+        : "求解器已暂停。"
     }}
   </div>
 

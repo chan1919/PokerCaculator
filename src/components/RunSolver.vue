@@ -1,6 +1,6 @@
 <template>
   <div class="flex my-1 items-center">
-    Number of threads:
+    线程数:
     <input
       v-model="numThreads"
       type="number"
@@ -18,15 +18,15 @@
       :disabled="isTreeBuilding || store.isSolverRunning || store.isFinalizing"
       @click="buildTree"
     >
-      Build New Tree
+      构建新树
     </button>
   </div>
 
-  <div class="my-1">Status: {{ treeStatus }}</div>
+  <div class="my-1">状态: {{ treeStatus }}</div>
 
   <div v-if="isTreeBuilt" class="mt-3">
     <div>
-      Precision mode:
+      精度模式:
       <Tippy
         class="inline-block cursor-help"
         max-width="500px"
@@ -73,15 +73,15 @@
           :value="false"
           :disabled="store.hasSolverRun"
         />
-        <span class="inline-block w-[6.75rem] ml-1">32-bit FP:</span>
-        needs
+        <span class="inline-block w-[6.75rem] ml-1">32位浮点:</span>
+        需要
         {{
           memoryUsageRaw >= 1023.5 * 1024 * 1024
             ? (memoryUsageRaw / (1024 * 1024 * 1024)).toFixed(2) + "GB"
             : (memoryUsageRaw / (1024 * 1024)).toFixed(0) + "MB"
         }}
-        RAM
-        {{ memoryUsageRaw > maxMemoryUsage ? "(out of memory)" : "" }}
+        内存
+        {{ memoryUsageRaw > maxMemoryUsage ? "(内存不足)" : "" }}
       </label>
     </div>
     <div class="ml-2">
@@ -94,23 +94,23 @@
           :value="true"
           :disabled="store.hasSolverRun"
         />
-        <span class="inline-block w-[6.75rem] ml-1">16-bit integer:</span>
-        needs
+        <span class="inline-block w-[6.75rem] ml-1">16位整数:</span>
+        需要
         {{
           memoryUsageRawCompressed >= 1023.5 * 1024 * 1024
             ? (memoryUsageRawCompressed / (1024 * 1024 * 1024)).toFixed(2) +
               "GB"
             : (memoryUsageRawCompressed / (1024 * 1024)).toFixed(0) + "MB"
         }}
-        RAM
-        {{ memoryUsageRawCompressed > maxMemoryUsage ? "(out of memory)" : "" }}
+        内存
+        {{ memoryUsageRawCompressed > maxMemoryUsage ? "(内存不足)" : "" }}
       </label>
     </div>
     <div
       v-if="store.isBunchingEnabled && store.bunchingFlop.length > 0"
       class="mt-1.5"
     >
-      Additional RAM usage for bunching effect:
+      聚集效应额外内存使用:
       {{
         memoryUsageBunching >= 1023.5 * 1024 * 1024
           ? (memoryUsageBunching / (1024 * 1024 * 1024)).toFixed(2) + "GB"
@@ -121,20 +121,20 @@
       v-if="memoryUsage > maxMemoryUsage && osName !== 'macos'"
       class="mt-1.5"
     >
-      Available RAM:
+      可用内存:
       {{ (availableMemory / (1024 * 1024 * 1024)).toFixed(2) }}GB /
-      {{ (totalMemory / (1024 * 1024 * 1024)).toFixed() }}GB total
+      总计 {{ (totalMemory / (1024 * 1024 * 1024)).toFixed() }}GB
     </div>
     <div
       v-if="memoryUsage > maxMemoryUsage && osName === 'macos'"
       class="mt-1.5"
     >
-      RAM limit: {{ (maxMemoryUsage / (1024 * 1024 * 1024)).toFixed(1) }}GB (=
-      70% * {{ (totalMemory / (1024 * 1024 * 1024)).toFixed() }}GB total)
+      内存限制: {{ (maxMemoryUsage / (1024 * 1024 * 1024)).toFixed(1) }}GB (=
+      70% * {{ (totalMemory / (1024 * 1024 * 1024)).toFixed() }}GB 总计)
     </div>
 
     <div class="mt-4">
-      Target exploitability:
+      目标可利用度:
       <Tippy
         class="inline-block cursor-help"
         max-width="500px"
@@ -184,7 +184,7 @@
     </div>
 
     <div class="mt-1">
-      Maximum number of iterations:
+      最大迭代次数:
       <input
         v-model="maxIterations"
         type="number"
@@ -206,7 +206,7 @@
       v-if="!areFlopMatching && !store.hasSolverRun"
       class="mt-2 text-red-500 font-semibold"
     >
-      Error: The input flop and the bunching data do not match.
+      错误: 输入的翻牌与聚集数据不匹配。
     </div>
 
     <div
@@ -217,7 +217,7 @@
       "
       class="mt-2 text-orange-500 font-semibold"
     >
-      Warning: Bunching effect is disabled because the data is not ready.
+      警告: 聚集效应已禁用，因为数据尚未准备好。
     </div>
 
     <div class="flex mt-6 gap-3">
@@ -238,14 +238,14 @@
         "
         @click="runSolver"
       >
-        Run Solver
+        运行求解器
       </button>
       <button
         class="button-base button-red"
         :disabled="!store.isSolverRunning"
         @click="() => (terminateFlag = true)"
       >
-        Stop
+        停止
       </button>
       <button
         v-if="!store.isSolverPaused"
@@ -253,7 +253,7 @@
         :disabled="!store.isSolverRunning"
         @click="() => (pauseFlag = true)"
       >
-        Pause
+        暂停
       </button>
       <button
         v-else
@@ -270,7 +270,7 @@
         "
         @click="resumeSolver"
       >
-        Resume
+        继续
       </button>
     </div>
 
@@ -282,7 +282,7 @@
         class="button-base button-red"
         @click="maxMemoryUsage = Number.POSITIVE_INFINITY"
       >
-        Ignore RAM Limit (not recommended)
+        忽略内存限制（不推荐）
       </button>
     </div>
 
@@ -294,14 +294,14 @@
         ></span>
         {{
           store.isSolverRunning
-            ? "Solver running..."
+            ? "求解器运行中..."
             : store.isFinalizing
-            ? "Finalizing..."
+            ? "正在完成..."
             : store.isSolverPaused
-            ? "Solver paused."
+            ? "求解器已暂停。"
             : store.isSolverError
             ? solverErrorText
-            : "Solver finished."
+            : "求解器已完成。"
         }}
       </div>
       {{ iterationText }}
@@ -339,46 +339,46 @@ const checkConfig = (
   config: ReturnType<typeof useConfigStore>
 ): string | null => {
   if (config.board.length < 3) {
-    return "Board must consist of at least three cards";
+    return "牌面必须至少包含三张牌";
   }
 
   if (config.startingPot <= 0) {
-    return "Starting pot must be positive";
+    return "起始底池必须为正数";
   }
 
   if (config.startingPot > MAX_AMOUNT) {
-    return "Starting pot is too large";
+    return "起始底池过大";
   }
 
   if (config.startingPot % 1 !== 0) {
-    return "Starting pot must be an integer";
+    return "起始底池必须为整数";
   }
 
   if (config.effectiveStack <= 0) {
-    return "Effective stack must be positive";
+    return "有效筹码必须为正数";
   }
 
   if (config.effectiveStack > MAX_AMOUNT) {
-    return "Effective stack is too large";
+    return "有效筹码过大";
   }
 
   if (config.effectiveStack % 1 !== 0) {
-    return "Effective stack is be an integer";
+    return "有效筹码必须为整数";
   }
 
   const betConfig = [
-    { s: config.oopFlopBetSanitized, kind: "OOP flop bet" },
-    { s: config.oopFlopRaiseSanitized, kind: "OOP flop raise" },
-    { s: config.oopTurnBetSanitized, kind: "OOP turn bet" },
-    { s: config.oopTurnRaiseSanitized, kind: "OOP turn raise" },
-    { s: config.oopRiverBetSanitized, kind: "OOP river bet" },
-    { s: config.oopRiverRaiseSanitized, kind: "OOP river raise" },
-    { s: config.ipFlopBetSanitized, kind: "IP flop bet" },
-    { s: config.ipFlopRaiseSanitized, kind: "IP flop raise" },
-    { s: config.ipTurnBetSanitized, kind: "IP turn bet" },
-    { s: config.ipTurnRaiseSanitized, kind: "IP turn raise" },
-    { s: config.ipRiverBetSanitized, kind: "IP river bet" },
-    { s: config.ipRiverRaiseSanitized, kind: "IP river raise" },
+    { s: config.oopFlopBetSanitized, kind: "OOP 翻牌下注" },
+    { s: config.oopFlopRaiseSanitized, kind: "OOP 翻牌加注" },
+    { s: config.oopTurnBetSanitized, kind: "OOP 转牌下注" },
+    { s: config.oopTurnRaiseSanitized, kind: "OOP 转牌加注" },
+    { s: config.oopRiverBetSanitized, kind: "OOP 河牌下注" },
+    { s: config.oopRiverRaiseSanitized, kind: "OOP 河牌加注" },
+    { s: config.ipFlopBetSanitized, kind: "IP 翻牌下注" },
+    { s: config.ipFlopRaiseSanitized, kind: "IP 翻牌加注" },
+    { s: config.ipTurnBetSanitized, kind: "IP 转牌下注" },
+    { s: config.ipTurnRaiseSanitized, kind: "IP 转牌加注" },
+    { s: config.ipRiverBetSanitized, kind: "IP 河牌下注" },
+    { s: config.ipRiverRaiseSanitized, kind: "IP 河牌加注" },
   ];
 
   for (const { s, kind } of betConfig) {
@@ -389,30 +389,30 @@ const checkConfig = (
 
   if (config.donkOption) {
     if (!config.oopTurnDonkSanitized.valid) {
-      return `OOP turn donk: ${config.oopTurnDonkSanitized.s}`;
+      return `OOP 转牌反主动: ${config.oopTurnDonkSanitized.s}`;
     }
     if (!config.oopRiverDonkSanitized.valid) {
-      return `OOP river donk: ${config.oopRiverDonkSanitized.s}`;
+      return `OOP 河牌反主动: ${config.oopRiverDonkSanitized.s}`;
     }
   }
 
   if (config.addAllInThreshold < 0) {
-    return "Invalid add all-in threshold";
+    return "无效的添加全押阈值";
   }
 
   if (config.forceAllInThreshold < 0) {
-    return "Invalid force all-in threshold";
+    return "无效的强制全押阈值";
   }
 
   if (config.mergingThreshold < 0) {
-    return "Invalid merging threshold";
+    return "无效的合并阈值";
   }
 
   if (
     config.expectedBoardLength > 0 &&
     config.board.length !== config.expectedBoardLength
   ) {
-    return `Invalid board (expected ${config.expectedBoardLength} cards)`;
+    return `无效的牌面（预期 ${config.expectedBoardLength} 张牌）`;
   }
 
   const addedLinesArray =
@@ -431,7 +431,7 @@ const checkConfig = (
     removedLinesArray.includes(ROOT_LINE_STRING) ||
     removedLinesArray.includes(INVALID_LINE_STRING)
   ) {
-    return "Invalid line found (loaded broken configurations?)";
+    return "发现无效的行动线（加载了损坏的配置？）";
   }
 
   if (
@@ -442,7 +442,7 @@ const checkConfig = (
       addedLinesArray.length === 0 &&
       removedLinesArray.length === 0)
   ) {
-    return "Invalid configurations (loaded broken configurations?)";
+    return "配置无效（加载了损坏的配置？）";
   }
 
   return null;
@@ -459,7 +459,7 @@ const maxIterations = ref(1000);
 
 const isTreeBuilding = ref(false);
 const isTreeBuilt = ref(false);
-const treeStatus = ref("Module not loaded");
+const treeStatus = ref("模块未加载");
 const memoryUsageRaw = ref(0);
 const memoryUsageRawCompressed = ref(0);
 const memoryUsageBunching = ref(0);
@@ -516,11 +516,11 @@ const areFlopMatching = computed(() => {
 
 const iterationText = computed(() => {
   if (currentIteration.value === -1) {
-    return "Allocating memory...";
+    return "正在分配内存...";
   } else if (currentIteration.value === -2) {
-    return "Collecting bunching data...";
+    return "正在收集聚集数据...";
   } else {
-    return `Iteration: ${currentIteration.value}`;
+    return `迭代次数: ${currentIteration.value}`;
   }
 });
 
@@ -531,7 +531,7 @@ const exploitabilityText = computed(() => {
     const valueText = exploitability.value.toFixed(2);
     const percent = (exploitability.value * 100) / config.startingPot;
     const percentText = `${percent.toFixed(2)}%`;
-    return `Exploitability: ${valueText} (${percentText})`;
+    return `可利用度: ${valueText} (${percentText})`;
   }
 });
 
@@ -539,7 +539,7 @@ const timeText = computed(() => {
   if (elapsedTimeMs.value === -1 || !store.isSolverFinished) {
     return "";
   } else {
-    return `Time: ${(elapsedTimeMs.value / 1000).toFixed(2)}s`;
+    return `耗时: ${(elapsedTimeMs.value / 1000).toFixed(2)}秒`;
   }
 });
 
@@ -548,13 +548,13 @@ const buildTree = async () => {
 
   const configError = checkConfig(config);
   if (configError !== null) {
-    treeStatus.value = `Error: ${configError}`;
+    treeStatus.value = `错误: ${configError}`;
     return;
   }
 
   saveConfigTmp();
   isTreeBuilding.value = true;
-  treeStatus.value = "Building tree...";
+  treeStatus.value = "正在构建决策树...";
 
   const errorString = await invokes.gameInit(
     tmpConfig.board,
@@ -586,7 +586,7 @@ const buildTree = async () => {
 
   if (errorString) {
     isTreeBuilding.value = false;
-    treeStatus.value = "Error: " + errorString;
+    treeStatus.value = "错误: " + errorString;
     return;
   }
 
@@ -615,7 +615,7 @@ const buildTree = async () => {
 
   isTreeBuilding.value = false;
   isTreeBuilt.value = true;
-  treeStatus.value = "Successfully built tree";
+  treeStatus.value = "决策树构建成功";
 
   store.isSolverRunning = false;
   store.isSolverPaused = false;
